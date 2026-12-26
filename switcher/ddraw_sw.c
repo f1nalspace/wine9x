@@ -90,6 +90,20 @@ HMODULE switcherGetSystemLib(const char *exe, const char *settings)
 
 #include "switcher_mf_address.h"
 
+/* The dsound.dll of Windows 9x takes its memory manager from ddraw.dll and Wine has none: a cleared entry goes to the system DLL. */
+static void useSystemVidMem(HMODULE lib, fnlistStruct *fnlist_ptr)
+{
+	if(GetProcAddress(lib, "VidMemInit") == NULL)
+	{
+		fnlist_ptr->pVidMemInit = NULL;
+		fnlist_ptr->pVidMemFini = NULL;
+		fnlist_ptr->pVidMemAlloc = NULL;
+		fnlist_ptr->pVidMemFree = NULL;
+		fnlist_ptr->pVidMemAmountFree = NULL;
+		fnlist_ptr->pVidMemLargestFree = NULL;
+	}
+}
+
 void switcherLoadUserLib(HMODULE lib)
 {
 	void *proc;
@@ -110,6 +124,7 @@ void switcherLoadUserLib(HMODULE lib)
 		if(lib != NULL)
 		{
 			#include "ddraw_list.h"
+			useSystemVidMem(lib, fnlist_ptr);
 		}
 	}
 }

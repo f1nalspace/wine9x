@@ -23,7 +23,7 @@ DEPS=Makefile config.mk
 
 # some usually free base address to easier debug
 BASE_ddraw_xp.dll  = 0x73720000
-BASE_ddraw_98.dll  = 0xBAAA0000
+BASE_ddraw_98.dll  = 0x64A00000
 BASE_ddraw_95.dll  = 0xBAAA0000
 
 BASE_d3d8_xp.dll  = 0x6DF20000
